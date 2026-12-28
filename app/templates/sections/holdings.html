@@ -8,7 +8,7 @@
         {% if snapshots %}
         <div class="flex flex-col gap-4">
           <div class="overflow-x-auto">
-            <table id="holdings-table" class="table table-sm">
+            <table id="holdings-table" class="table table-sm tabular-nums [&_td:not(:first-child)]:text-right [&_th:not(:first-child)]:text-right">
               <thead>
                 <tr>
                   <th>代號</th>
@@ -40,7 +40,7 @@
                   <td>
                     {% if target is not none %}
                     {% set diff = current - target %}
-                    <span class="{{ 'text-success' if diff > 0 else 'text-error' if diff < 0 else 'opacity-60' }} {{ 'font-medium' if diff|abs > 0.05 else '' }}">
+                    <span class="{{ 'font-semibold' if diff|abs > 0.05 else 'opacity-60' }}">
                       {{ "{:+.1%}".format(diff) }}
                     </span>
                     {% else %}
@@ -432,6 +432,18 @@ function colorForSector(sector) {
   return idx === -1 ? '#94a3b8' : SECTOR_COLOR_PALETTE[idx % SECTOR_COLOR_PALETTE.length];
 }
 
+// Total in the hole of the doughnut, centred on the chart area (not the canvas, which includes the legend).
+function doughnutCenterText(label, value) {
+  return { id: 'centerText', afterDraw({ ctx, chartArea: a }) {
+    const x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2;
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = Chart.defaults.color;
+    ctx.font = '11px sans-serif'; ctx.fillText(label, x, y - 11);
+    ctx.font = 'bold 16px sans-serif'; ctx.fillText(value, x, y + 8);
+    ctx.restore();
+  } };
+}
+
 if (Object.keys(allocation).length) {
   const symbolLabels = Object.keys(allocation);
   new Chart(document.getElementById('allocationChart'), {
@@ -443,6 +455,7 @@ if (Object.keys(allocation).length) {
         backgroundColor: symbolLabels.map(sym => colorForSector(symbolSectorBuckets[sym])),
       }],
     },
+    plugins: [doughnutCenterText('總市值', '$' + Math.round(Object.values(snapshotBySymbol).reduce((t, s) => t + s.market_value, 0)).toLocaleString())],
     options: {
       maintainAspectRatio: false,
       plugins: {
