@@ -125,6 +125,11 @@ function betaClass(v) { return v == null ? '' : v < 0.8 ? 'text-success' : v > 1
 const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 Chart.defaults.color = isDark ? '#94a3b8' : '#64748b';
 Chart.defaults.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+// Doughnut/pie slices: a thin gap in the card's own colour (works for every
+// daisyUI theme) instead of Chart.js's thick white ring, and a thinner ring.
+Chart.defaults.elements.arc.borderColor = getComputedStyle(document.documentElement).getPropertyValue('--color-base-100').trim() || '#fff';
+Chart.defaults.elements.arc.borderWidth = 1;
+Chart.overrides.doughnut.cutout = '68%';
 const fmtPct = v => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
 // Account-filter dropdown (issue #97) reloads the whole page with
 // ?account=..., so any section that fetches its own data separately reads
