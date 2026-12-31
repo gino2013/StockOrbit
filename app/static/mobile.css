@@ -1,0 +1,18 @@
+/* Phone readability (<= 640px). Unlayered, so it wins over Tailwind v4 /
+   daisyUI utilities, which live in CSS layers. Desktop is untouched. */
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-size: 1rem; line-height: 1.55; }
+  .text-xs { font-size: 0.8125rem; line-height: 1.35rem; }   /* 12px -> 13px */
+  .text-sm { font-size: 0.9375rem; line-height: 1.45rem; }   /* 14px -> 15px */
+  .table, .table-sm, .table-xs { font-size: 0.875rem; }
+  .table-sm :where(th, td), .table-xs :where(th, td) { padding: 0.5rem 0.6rem; }
+  /* Wide tables scroll sideways instead of squeezing or overflowing. */
+  table.table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.table :where(th, td) { white-space: nowrap; }
+  /* Bigger tap targets; 16px inputs stop iOS from zooming on focus. */
+  .btn-xs, .btn-sm { min-height: 2.25rem; height: auto; font-size: 0.875rem; padding-inline: 0.75rem; }
+  input, select, textarea { font-size: 16px !important; }
+  .card-body { padding: 1rem; }
+  canvas { max-width: 100%; }
+}
